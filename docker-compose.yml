@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    image: cdn-settlement-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      CDN_SETTLEMENT_DB: /data/settlement.db
+    volumes:
+      - settlement-data:/data
+    restart: unless-stopped
+
+volumes:
+  settlement-data:
